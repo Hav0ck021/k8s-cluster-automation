@@ -1,0 +1,14 @@
+- name: Upgrade Control Plane
+  hosts: controlplane
+  become: true
+  roles:
+    - role: k8s_upgrade
+      tasks_from: controlplane.yml
+
+- name: Upgrade Workers
+  hosts: workers
+  become: true
+  serial: 1
+  roles:
+    - role: k8s_upgrade
+      tasks_from: worker.yml

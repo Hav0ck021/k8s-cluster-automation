@@ -1,0 +1,24 @@
+- name: Drain worker
+  command: kubectl drain {{ inventory_hostname }} --ignore-daemonsets --delete-emptydir-data
+
+- name: Upgrade kubeadm
+  apt:
+    name: kubeadm={{ kubernetes_version }}
+    state: present
+    update_cache: true
+
+- name: Upgrade node
+  command: kubeadm upgrade node
+
+- name: Upgrade kubelet
+  apt:
+    name: kubelet={{ kubernetes_version }}
+    state: present
+
+- name: Restart kubelet
+  systemd:
+    name: kubelet
+    state: restarted
+
+- name: Uncordon worker
+  command: kubectl uncordon {{ inventory_hostname }}

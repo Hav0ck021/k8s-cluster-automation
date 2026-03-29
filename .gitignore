@@ -1,0 +1,7 @@
+# Ansible local inventory
+*.ini
+
+# Local development files
+.ansible
+.devcontainer
+.vscode
