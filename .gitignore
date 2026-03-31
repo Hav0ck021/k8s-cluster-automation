@@ -5,3 +5,8 @@
 .ansible
 .devcontainer
 .vscode
+
+# Logs and temporary files
+k8s/scripts/servers/log/
+*.log
+*.tmp
