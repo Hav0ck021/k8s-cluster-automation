@@ -1,3 +1,4 @@
+# Test deployment for nginx proxy application
 apiVersion: apps/v1
 kind: Deployment
 metadata:
