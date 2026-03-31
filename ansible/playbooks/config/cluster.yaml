@@ -1,0 +1,26 @@
+- name: Configure controlplane
+  hosts: controlplane
+  become: true
+  tasks:
+    - name: Run controlplane script
+      ansible.builtin.command: ./controlplane.sh
+      args:
+        chdir: "{{ playbook_dir }}/../../k8s/scripts/servers"
+
+- name: Configure nodes
+  hosts: nodes
+  become: true
+  tasks:
+    - name: Run node script
+      ansible.builtin.command: ./node.sh
+      args:
+        chdir: "{{ playbook_dir }}/../../k8s/scripts/servers"
+
+- name: Link nodes to control plane
+  hosts: controlplane
+  become: true
+  tasks:
+    - name: Run token script
+      ansible.builtin.command: ./token.sh
+      args:
+        chdir: "{{ playbook_dir }}/../../k8s/scripts/servers"

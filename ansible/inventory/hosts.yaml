@@ -1,15 +1,21 @@
 all:
   vars:
     ansible_user: admin-ansible
-    ansible_ssh_private_key_file: ~/.ssh/admin-ansible
+    ansible_ssh_private_key_file: ~/.ssh/lab-net/admin-ansible
   children:
-    controlplane:
+    cp:
       hosts:
         controlplane:
           ansible_host: controlplane.lab.net
+          ansible_user: admin-k8s
+          ansible_python_interpreter: /usr/bin/python3.13
     nodes:
       hosts:
         node-1:
           ansible_host: node-1.lab.net
+          ansible_user: admin-k8s
+          ansible_python_interpreter: /usr/bin/python3.13
         node-2:
           ansible_host: node-2.lab.net
+          ansible_user: admin-k8s
+          ansible_python_interpreter: /usr/bin/python3.13
